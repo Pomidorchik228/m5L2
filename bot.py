@@ -20,12 +20,24 @@ def handle_help(message):
 
 
 @bot.message_handler(commands=['show_city'])
-def handle_show_city(message, color):
-    city_name = message.text.split()[-1]
+def handle_show_city(message):
+    if message.text.split() == len(3):
+        city_name = message.text.split()[1]
+        if message.text.split()[2]:
+            color = message.text.split()[2]
+        else:
+            color = "r"
+    if message.text.split() == len(4):
+        city_name = message.text.split()[1,2]
+        if message.text.split()[2]:
+            color = message.text.split()[3]
+        else:
+            color = "r"
     if city_name in manager.select_cities(message.user_id):
         bot.send_photo(message.chat.id, manager.create_graph(city_name, city_name, color))
     else:
         bot.send_message(message.chat.id, 'Такого города у тебя нет!')
+        
     # Реализуй отрисовку города по запросу
 
 
